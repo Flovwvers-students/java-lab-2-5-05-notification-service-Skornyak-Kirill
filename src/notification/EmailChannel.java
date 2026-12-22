@@ -1,3 +1,5 @@
+package notification;
+
 public final class EmailChannel implements NotificationChannel {
     public static final String ID = "Email";
 
@@ -13,6 +15,6 @@ public final class EmailChannel implements NotificationChannel {
             throw new NotificationDeliveryException(
                     "У пользователя " + user.getName() + " отсутствует email.");
         }
-        System.out.println("Email доставлено " + user.getName() + " <" + email + ">: " + message);
+        System.out.println(user.getName() + ", Email — Доставлено (" + email + "): " + message);
     }
 }

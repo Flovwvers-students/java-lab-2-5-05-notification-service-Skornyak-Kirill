@@ -1,3 +1,5 @@
+package notification;
+
 import java.util.Objects;
 
 public abstract class Notification {

@@ -1,3 +1,5 @@
+package notification;
+
 import java.util.Objects;
 import java.util.Set;
 
@@ -9,7 +11,7 @@ public final class User {
     private final Set<String> allowedChannels;
 
     public User(String id, String name, String email, String phone, Set<String> allowedChannels) {
-        this.id = requireText(id, "ID");
+        this.id = id;
         this.name = requireText(name, "Имя");
         this.email = email;
         this.phone = phone;
@@ -34,7 +36,7 @@ public final class User {
     }
 
     public boolean isNotificationEnabled(String channelId) {
-        return allowedChannels.contains(channelId);
+        return channelId != null && allowedChannels.contains(channelId);
     }
 
     private static String requireText(String value, String fieldName) {
