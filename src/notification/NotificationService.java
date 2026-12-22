@@ -13,6 +13,7 @@ public final class NotificationService {
         Objects.requireNonNull(channels, "channels");
 
         String message = notification.format();
+
         for (User user : users) {
             for (NotificationChannel channel : channels) {
                 deliver(user, channel, message);
@@ -22,6 +23,7 @@ public final class NotificationService {
 
     private void deliver(User user, NotificationChannel channel, String message) {
         String channelId = channel.id();
+
         if (!user.isNotificationEnabled(channelId)) {
             System.out.printf("%s, %s — Пропущено%n", user.getName(), channelId);
             return;

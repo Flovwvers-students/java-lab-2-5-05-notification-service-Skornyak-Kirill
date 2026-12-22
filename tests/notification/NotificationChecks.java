@@ -3,7 +3,6 @@ package notification;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,36 +22,34 @@ public final class NotificationChecks {
     private static void checkMainOutput() {
         List<String> expected = List.of(
                 "Первая рассылка",
-                "Анна, Email — Доставлено (anna@example.com): "
-                        + "Перенос пары: Пара перенесена в аудиторию 304",
+                "Анна, Email — Доставлено (anna@uni.ru): Перенос пары: Пара перенесена в аудиторию 304",
                 "Анна, SMS — Ошибка доставки: У пользователя Анна отсутствует номер телефона.",
                 "Борис, Email — Пропущено",
-                "Борис, SMS — Доставлено (+70000000000): "
-                        + "Перенос пары: Пара перенесена в аудиторию 304",
+                "Борис, SMS — Доставлено (+70000000000): Перенос пары: Пара перенесена в аудиторию 304",
                 "",
                 "Вторая рассылка",
-                "Анна, Email — Доставлено (anna@example.com): "
-                        + "Напоминание: Срок сдачи работы „Лабораторная № 5“ — 13 ноября",
+                "Анна, Email — Доставлено (anna@uni.ru): Напоминание: Срок сдачи работы „Лабораторная № 5“ — 13 ноября",
                 "Анна, SMS — Ошибка доставки: У пользователя Анна отсутствует номер телефона.",
                 "Анна, Push — Пропущено",
                 "Борис, Email — Пропущено",
-                "Борис, SMS — Доставлено (+70000000000): "
-                        + "Напоминание: Срок сдачи работы „Лабораторная № 5“ — 13 ноября",
-                "Борис, Push — Доставлено (boris): "
-                        + "Напоминание: Срок сдачи работы „Лабораторная № 5“ — 13 ноября");
+                "Борис, SMS — Доставлено (+70000000000): Напоминание: Срок сдачи работы „Лабораторная № 5“ — 13 ноября",
+                "Борис, Push — Доставлено (boris): Напоминание: Срок сдачи работы „Лабораторная № 5“ — 13 ноября");
         check(capture(() -> Main.main(new String[0])).equals(expected),
                 "Содержимое и порядок двух рассылок Main");
     }
 
     private static void checkMissingContactsAndContinuedDelivery() {
-        Set<String> preferences = new HashSet<>(List.of("Email", "SMS", "Push"));
-        User missing = new User(null, "Без контактов", " ", null, preferences);
-        preferences.clear();
-        User ready = new User("ready", "С контактом", null, null, Set.of("SMS", "Push"));
+        Set<String> enabledChannels = new HashSet<>(
+                Set.of(EmailChannel.ID, SmsChannel.ID, PushChannel.ID));
+        User missing = new User(null, "Без контактов", " ", null, enabledChannels);
+        enabledChannels.clear();
+        User ready = new User("ready", "С контактом", null, null, Set.of(SmsChannel.ID, PushChannel.ID));
         CountingNotification notification = new CountingNotification();
         NotificationService service = new NotificationService();
-        List<NotificationChannel> channels =
-                List.of(new EmailChannel(), new SmsChannel(), new PushChannel());
+        NotificationChannel email = new EmailChannel();
+        NotificationChannel sms = new SmsChannel();
+        NotificationChannel push = new PushChannel();
+        List<NotificationChannel> channels = List.of(email, sms, push);
         List<String> expected = List.of(
                 "Без контактов, Email — Ошибка доставки: У пользователя Без контактов отсутствует email.",
                 "Без контактов, SMS — Ошибка доставки: У пользователя Без контактов отсутствует номер телефона.",

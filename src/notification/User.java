@@ -41,9 +41,11 @@ public final class User {
 
     private static String requireText(String value, String fieldName) {
         Objects.requireNonNull(value, fieldName);
+
         if (value.isBlank()) {
             throw new IllegalArgumentException(fieldName + " не должен быть пустым.");
         }
+
         return value;
     }
 }
