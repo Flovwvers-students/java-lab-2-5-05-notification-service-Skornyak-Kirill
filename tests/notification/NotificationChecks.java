@@ -39,11 +39,22 @@ public final class NotificationChecks {
     }
 
     private static void checkMissingContactsAndContinuedDelivery() {
-        Set<String> enabledChannels = new HashSet<>(
-                Set.of(EmailChannel.ID, SmsChannel.ID, PushChannel.ID));
-        User missing = new User(null, "Без контактов", " ", null, enabledChannels);
+        String missingUserId = null;
+        String missingUserName = "Без контактов";
+        String missingUserEmail = " ";
+        String missingUserPhone = null;
+        Set<String> enabledChannels =
+                new HashSet<>(Set.of(EmailChannel.ID, SmsChannel.ID, PushChannel.ID));
+        User missing = new User(
+                missingUserId, missingUserName, missingUserEmail, missingUserPhone, enabledChannels);
         enabledChannels.clear();
-        User ready = new User("ready", "С контактом", null, null, Set.of(SmsChannel.ID, PushChannel.ID));
+        String readyUserId = "ready";
+        String readyUserName = "С контактом";
+        String missingReadyUserEmail = null;
+        String missingReadyUserPhone = null;
+        Set<String> readyUserChannels = Set.of(SmsChannel.ID, PushChannel.ID);
+        User ready = new User(readyUserId, readyUserName, missingReadyUserEmail,
+                missingReadyUserPhone, readyUserChannels);
         CountingNotification notification = new CountingNotification();
         NotificationService service = new NotificationService();
         NotificationChannel email = new EmailChannel();
@@ -75,6 +86,7 @@ public final class NotificationChecks {
         } finally {
             System.setOut(original);
         }
+
         return bytes.toString(StandardCharsets.UTF_8).lines().toList();
     }
 
