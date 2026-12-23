@@ -1,3 +1,5 @@
+package notification;
+
 public final class PushChannel implements NotificationChannel {
     public static final String ID = "Push";
 
@@ -9,10 +11,12 @@ public final class PushChannel implements NotificationChannel {
     @Override
     public void send(User user, String message) throws NotificationDeliveryException {
         String userId = user.getId();
+
         if (userId == null || userId.isBlank()) {
             throw new NotificationDeliveryException(
                     "У пользователя " + user.getName() + " отсутствует ID.");
         }
-        System.out.println("Push доставлено " + user.getName() + " (ID " + userId + "): " + message);
+
+        System.out.println(user.getName() + ", Push — Доставлено (" + userId + "): " + message);
     }
 }

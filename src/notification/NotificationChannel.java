@@ -1,3 +1,5 @@
+package notification;
+
 public interface NotificationChannel {
     String id();
 

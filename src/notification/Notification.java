@@ -1,3 +1,5 @@
+package notification;
+
 import java.util.Objects;
 
 public abstract class Notification {
@@ -5,9 +7,11 @@ public abstract class Notification {
 
     protected Notification(String title) {
         this.title = Objects.requireNonNull(title, "title");
+
         if (title.isBlank()) {
             throw new IllegalArgumentException("Заголовок не должен быть пустым.");
         }
+
     }
 
     public final String format() {
